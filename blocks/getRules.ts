@@ -3,8 +3,7 @@ import { prometheusRequest } from "../utils/client.ts";
 
 export const getRules: AppBlock = {
   name: "Get Rules",
-  description:
-    "Returns alerting and recording rules configured in Prometheus",
+  description: "Returns alerting and recording rules configured in Prometheus",
   category: "Alerting",
 
   inputs: {

@@ -3,8 +3,7 @@ import { prometheusRequest } from "../utils/client.ts";
 
 export const getLabels: AppBlock = {
   name: "Get Labels",
-  description:
-    "Returns label names, or values for a specific label name",
+  description: "Returns label names, or values for a specific label name",
   category: "Discovery",
 
   inputs: {
@@ -39,8 +38,7 @@ export const getLabels: AppBlock = {
         },
         end: {
           name: "End Time",
-          description:
-            "End timestamp as RFC3339 or Unix timestamp. Optional.",
+          description: "End timestamp as RFC3339 or Unix timestamp. Optional.",
           type: "string",
           required: false,
         },

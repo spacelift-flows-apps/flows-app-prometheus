@@ -13,7 +13,7 @@ export const rangeQuery: AppBlock = {
         query: {
           name: "PromQL Query",
           description:
-            'PromQL expression to evaluate (e.g. rate(http_requests_total[5m]))',
+            "PromQL expression to evaluate (e.g. rate(http_requests_total[5m]))",
           type: "string",
           required: true,
         },
@@ -26,8 +26,7 @@ export const rangeQuery: AppBlock = {
         },
         end: {
           name: "End Time",
-          description:
-            "End timestamp as RFC3339 or Unix timestamp",
+          description: "End timestamp as RFC3339 or Unix timestamp",
           type: "string",
           required: true,
         },
@@ -47,8 +46,7 @@ export const rangeQuery: AppBlock = {
         },
       },
       async onEvent(input) {
-        const { query, start, end, step, timeout } =
-          input.event.inputConfig;
+        const { query, start, end, step, timeout } = input.event.inputConfig;
 
         const params = new URLSearchParams();
         params.set("query", query as string);

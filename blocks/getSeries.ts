@@ -3,8 +3,7 @@ import { prometheusRequest } from "../utils/client.ts";
 
 export const getSeries: AppBlock = {
   name: "Get Series",
-  description:
-    "Finds time series matching a set of label matchers",
+  description: "Finds time series matching a set of label matchers",
   category: "Discovery",
 
   inputs: {
@@ -31,8 +30,7 @@ export const getSeries: AppBlock = {
         },
         end: {
           name: "End Time",
-          description:
-            "End timestamp as RFC3339 or Unix timestamp. Optional.",
+          description: "End timestamp as RFC3339 or Unix timestamp. Optional.",
           type: "string",
           required: false,
         },
@@ -74,8 +72,7 @@ export const getSeries: AppBlock = {
         properties: {
           series: {
             type: "array",
-            description:
-              "Array of label sets identifying each matching series",
+            description: "Array of label sets identifying each matching series",
             items: {
               type: "object",
             },

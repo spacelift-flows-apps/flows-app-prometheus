@@ -18,7 +18,8 @@ export const app = defineApp({
     },
     username: {
       name: "Username",
-      description: "Username for Basic authentication. Leave empty if not using Basic Auth.",
+      description:
+        "Username for Basic authentication. Leave empty if not using Basic Auth.",
       type: "string",
       required: false,
     },
@@ -106,9 +107,15 @@ export const app = defineApp({
       let statusDescription = "Connection failed";
       if (error.code === "ENOTFOUND" || error.code === "ECONNREFUSED") {
         statusDescription = "Cannot reach Prometheus server";
-      } else if (error.name === "TimeoutError" || error.code === "UND_ERR_CONNECT_TIMEOUT") {
+      } else if (
+        error.name === "TimeoutError" ||
+        error.code === "UND_ERR_CONNECT_TIMEOUT"
+      ) {
         statusDescription = "Connection timed out";
-      } else if (error.cause?.code === "ENOTFOUND" || error.cause?.code === "ECONNREFUSED") {
+      } else if (
+        error.cause?.code === "ENOTFOUND" ||
+        error.cause?.code === "ECONNREFUSED"
+      ) {
         statusDescription = "Cannot reach Prometheus server";
       }
 

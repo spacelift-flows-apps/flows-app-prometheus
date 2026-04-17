@@ -19,8 +19,7 @@ export const getMetricMetadata: AppBlock = {
         },
         limit: {
           name: "Limit",
-          description:
-            "Maximum number of metrics to return. 0 for no limit.",
+          description: "Maximum number of metrics to return. 0 for no limit.",
           type: "number",
           required: false,
           default: 0,

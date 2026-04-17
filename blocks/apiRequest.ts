@@ -13,7 +13,7 @@ export const apiRequest: AppBlock = {
         path: {
           name: "API Path",
           description:
-            'The API path to request (e.g. /api/v1/status/config, /api/v1/status/buildinfo)',
+            "The API path to request (e.g. /api/v1/status/config, /api/v1/status/buildinfo)",
           type: "string",
           required: true,
         },
@@ -29,8 +29,7 @@ export const apiRequest: AppBlock = {
         },
         queryParams: {
           name: "Query Parameters",
-          description:
-            "Key-value pairs to send as URL query parameters",
+          description: "Key-value pairs to send as URL query parameters",
           type: {
             type: "object",
             additionalProperties: true,
@@ -40,15 +39,13 @@ export const apiRequest: AppBlock = {
         },
         body: {
           name: "Request Body",
-          description:
-            "Request body as a string. Used for POST/PUT requests.",
+          description: "Request body as a string. Used for POST/PUT requests.",
           type: "string",
           required: false,
         },
         headers: {
           name: "Additional Headers",
-          description:
-            "Additional HTTP headers to include in the request",
+          description: "Additional HTTP headers to include in the request",
           type: {
             type: "object",
             additionalProperties: true,
@@ -67,10 +64,7 @@ export const apiRequest: AppBlock = {
 
         // Merge additional headers
         if (headers) {
-          Object.assign(
-            requestHeaders,
-            headers as Record<string, string>,
-          );
+          Object.assign(requestHeaders, headers as Record<string, string>);
         }
 
         let url = `${baseUrl}${path}`;
@@ -82,8 +76,7 @@ export const apiRequest: AppBlock = {
           url += `?${searchParams.toString()}`;
         }
 
-        const timeout =
-          ((appConfig.timeout as number) || 30) * 1000;
+        const timeout = ((appConfig.timeout as number) || 30) * 1000;
 
         const fetchOptions: RequestInit = {
           method: (method as string) || "GET",
@@ -94,7 +87,8 @@ export const apiRequest: AppBlock = {
         if (body && (method === "POST" || method === "PUT")) {
           fetchOptions.body = body as string;
           if (!requestHeaders["Content-Type"]) {
-            requestHeaders["Content-Type"] = "application/x-www-form-urlencoded";
+            requestHeaders["Content-Type"] =
+              "application/x-www-form-urlencoded";
           }
         }
 

@@ -3,8 +3,7 @@ import { prometheusRequest } from "../utils/client.ts";
 
 export const instantQuery: AppBlock = {
   name: "Instant Query",
-  description:
-    "Evaluates a PromQL expression at a single point in time",
+  description: "Evaluates a PromQL expression at a single point in time",
   category: "Basic",
 
   inputs: {
@@ -67,8 +66,7 @@ export const instantQuery: AppBlock = {
         properties: {
           resultType: {
             type: "string",
-            description:
-              "Result type: matrix, vector, scalar, or string",
+            description: "Result type: matrix, vector, scalar, or string",
           },
           result: {
             type: "array",
